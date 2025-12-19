@@ -21,12 +21,12 @@ A /reset endpoint to reset the conversation state.
 It maintains per-user state using Flask’s cookie-based session.
 
 # 2.2 Behavior Modules (System Prompts)
-The application supports multiple “modes” (behaviors). Each behavior corresponds to a different system prompt:
+# The application supports multiple “modes” (behaviors). Each behavior corresponds to a different system prompt:
 
-# Module 1: Minimal XML Creator (Template-driven minimalisation)
-# Module 2: Error Assistant (RAG grounded error interpretation)
-# Module 3: Debugger / additional helper behavior
-# These prompts are imported from:
+Module 1: Minimal XML Creator (Template-driven minimalisation)
+Module 2: Error Assistant (RAG grounded error interpretation)
+Module 3: Debugger / additional helper behavior
+These prompts are imported from:
 
 minimalCreator
 minimalErrorAssistant
@@ -166,10 +166,3 @@ Session-based memory: conversation is stored in Flask cookie session, trimmed to
 RAG injection: retrieved text is not persisted into the chat history (only into DB logs) to avoid bloating tokens.
 Fail-open retrieval: if vector retrieval fails, the chat still works (just without RAG context).
 DB safety: DB write failures shouldn’t block core chat flow (depending on your try/except choices).
-# 7) Next Logical Enhancements (Optional)
-Add user identity/auth and map sessions to users.
-Add a /history/<session_id> endpoint to view stored chat logs.
-Add structured RAG citations (store chunk metadata + page references if available).
-Add migrations (Alembic/Flask-Migrate) instead of one-off schema creation scripts.
-Move session storage server-side (Redis) if you want reliable multi-instance deployments.
-If you want, paste your final dbLoader.py and I’ll align this documentation to the exact function names and any additional fields you included.
